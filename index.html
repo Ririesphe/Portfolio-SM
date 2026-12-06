@@ -102,8 +102,8 @@ body.dark-mode #themeToggle{color:var(--text)}
 /* ===== Hero ===== */
 .hero{min-height:calc(88vh - 76px);display:flex;align-items:center;padding:80px 10%;position:relative}
 .hero-container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:56px;width:100%}
-.hero-text{max-width:580px;opacity:0;transform:translateY(16px);animation:fadeSlide .9s var(--ease) forwards .15s}
-.hero-text h1{font-size:clamp(38px,4.6vw,58px);line-height:1.08;margin-bottom:18px;letter-spacing:-.015em}
+.hero-text{max-width:660px;opacity:0;transform:translateY(16px);animation:fadeSlide .9s var(--ease) forwards .15s}
+.hero-text h1{font-size:clamp(30px,3.7vw,54px);line-height:1.08;margin-bottom:18px;letter-spacing:-.015em;white-space:nowrap}
 .tagline{color:var(--highlight);font-weight:500;margin:0 0 18px;font-size:16px;line-height:1.6;min-height:22px;padding-left:14px;border-left:2px solid var(--gold)}
 .hero-desc{color:var(--text-soft);font-size:17px;line-height:1.75;margin-bottom:18px}
 .hero-status{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--heading);padding:7px 14px;border:1px solid var(--border);border-radius:999px;background:var(--card);margin-bottom:30px;line-height:1.5}
@@ -374,7 +374,7 @@ footer .logo{color:#F7F6F2;border-color:var(--gold)}
 }
 @media(max-width:600px){
   .hero{padding:48px 5%;min-height:auto}
-  .hero-text h1{font-size:36px}
+  .hero-text h1{font-size:min(36px,8vw)}
   .tagline{font-size:15px}
   .hero-desc{font-size:16px;margin-bottom:16px}
   .hero-status{font-size:13px;margin-bottom:26px;text-align:left}
