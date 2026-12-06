@@ -87,19 +87,20 @@ const buttons = document.querySelectorAll(".btn, .project-btn, .hero button");
 
 buttons.forEach(btn => {
     btn.addEventListener("click", function(e){
+        // A short, decorative ripple that floats over the button and removes itself
+        const rect = this.getBoundingClientRect();
+        const diameter = Math.max(rect.width, rect.height);
         const circle = document.createElement("span");
-        const diameter = Math.max(this.clientWidth, this.clientHeight);
-        const radius = diameter / 2;
-
+        circle.className = "ripple";
+        circle.setAttribute("aria-hidden", "true");
         circle.style.width = circle.style.height = `${diameter}px`;
-        circle.style.left = `${e.clientX - this.offsetLeft - radius}px`;
-        circle.style.top = `${e.clientY - this.offsetTop - radius}px`;
-        circle.classList.add("ripple");
+        circle.style.left = `${e.clientX - rect.left - diameter / 2}px`;
+        circle.style.top = `${e.clientY - rect.top - diameter / 2}px`;
 
-        const ripple = this.getElementsByClassName("ripple")[0];
-        if(ripple){ ripple.remove(); }
-
+        this.querySelectorAll(".ripple").forEach(r => r.remove());
         this.appendChild(circle);
+        circle.addEventListener("animationend", () => circle.remove());
+        setTimeout(() => circle.remove(), 800); // fallback if animations are off
     });
 });
 

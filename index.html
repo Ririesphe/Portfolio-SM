@@ -226,8 +226,8 @@ body.dark-mode .hero-image img,body.dark-mode .about-image img{border-color:#1E2
    Browsers without subgrid keep the flex fallback. */
 @supports (grid-template-rows:subgrid){
   .projects{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));grid-template-rows:repeat(5,auto);column-gap:var(--gap);row-gap:0}
-  .projects > .premium-card{display:grid;grid-row:1 / span 5;grid-template-rows:subgrid;row-gap:0}
-  .premium-card .project-content{display:grid;grid-row:2 / span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}
+  .projects > .premium-card{display:grid;grid-row:1 / span 5;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0}
+  .premium-card .project-content{display:grid;grid-row:2 / span 4;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0;align-content:start;min-width:0}
   .project-content > .project-badge{grid-row:1}
   .project-content > .project-body{grid-row:2}
   .project-content > .project-tech-tags{grid-row:3;align-self:start;margin-top:0}
@@ -256,7 +256,7 @@ body.dark-mode .hero-image img,body.dark-mode .about-image img{border-color:#1E2
 @media(max-width:1000px){.projects-carousel{--per-view:2;--gap:20px}}
 @media(max-width:640px){.projects-carousel{--per-view:1;--gap:16px}}
 @media(prefers-reduced-motion:reduce){.projects{scroll-behavior:auto}}
-.premium-card{background:var(--card);border-radius:var(--radius-lg);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease),border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
+.premium-card{background:var(--card);border-radius:var(--radius-lg);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden;overflow:clip;opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease),border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
 #projects .premium-card{background:var(--bg)}
 .premium-card:hover{box-shadow:var(--shadow);border-color:rgba(185,154,99,.55)}
 .project-image{position:relative;width:100%;aspect-ratio:16/9;height:auto;overflow:hidden;border-bottom:1px solid var(--border);background:var(--card)}
@@ -390,6 +390,10 @@ footer .logo{color:#F7F6F2;border-color:var(--gold)}
   .linkedin-cta-card{flex-wrap:wrap;text-align:left}
 }
 @keyframes fadeSlide{to{opacity:1;transform:translate(0,0)}}
+/* Click ripple on buttons: floats above the content, never affects layout or clicks */
+.btn,.project-btn,.hero button{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);pointer-events:none;animation:ripple .6s ease-out forwards}
+@keyframes ripple{to{transform:scale(2.2);opacity:0}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}.hero-text,.premium-card,.project-card,.fact-card{opacity:1 !important;transform:none !important}}
 .project-card, .timeline-entry, .skill, .soft-skill, .fact-card, .hero-text { opacity: 0; transform: translateY(30px); }
 </style>
